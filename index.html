@@ -131,6 +131,12 @@ function loginUser() {
   <div id="cart-items">Your cart is empty.</div>
   <h3>Total: ₹<span id="cart-total">0</span></h3>
   <button onclick="checkout()">Proceed to Checkout</button>
+  <div id="customer-details">
+  <h2>Customer Details</h2>
+  <input type="text" id="customer-name" placeholder="Your Name">
+  <input type="tel" id="customer-phone" placeholder="Mobile Number">
+  <textarea id="customer-address" placeholder="Your Full Address"></textarea>
+  </div>
 </div>
 
   <h2>Popular Products</h2>
@@ -196,7 +202,19 @@ function checkout() {
     return;
   }
 
-  alert("Your order has been placed successfully!");
+  let name = document.getElementById("customer-name").value;
+let phone = document.getElementById("customer-phone").value;
+let address = document.getElementById("customer-address").value;
+
+if (!name || !phone || !address) {
+  alert("Please fill all customer details!");
+  return;
+}
+
+alert("Thank you " + name + "! Your order has been placed.");
+
+cart = [];
+updateCart();
   cart = [];
   updateCart();
 }
