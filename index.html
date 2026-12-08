@@ -231,7 +231,13 @@ function loginUser() {
   <textarea id="customer-address" placeholder="Your Full Address"></textarea>
   </div>
 </div>
-
+<div id="add-product-section" style="display:none;padding:15px;background:white;margin:15px;border-radius:15px;">
+  <h2>Add New Product</h2>
+  <input type="text" id="product-name" placeholder="Product Name">
+  <input type="number" id="product-price" placeholder="Product Price">
+  <input type="url" id="product-image" placeholder="Product Image URL">
+  <button onclick="addProduct()">Add Product</button>
+</div>
   <h2>Popular Products</h2>
   <div class="products" id="products">
     <div class="product">
@@ -387,6 +393,7 @@ window.adminLogin = async function() {
   try {
     await signInWithEmailAndPassword(auth, email, password);
     alert("Admin Login Successful!");
+    document.getElementById("add-product-section").style.display = "block";
   } catch (error) {
     alert("Login failed: " + error.message);
   }
