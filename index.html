@@ -126,38 +126,70 @@ function loginUser() {
     <span>🎮 Toys</span>
   </div>
 
+<div id="shopping-cart" style="background:white;margin:15px;padding:15px;border-radius:10px;">
+  <h2>My Cart (<span id="cart-count">0</span>)</h2>
+  <div id="cart-items">Your cart is empty.</div>
+  <h3>Total: ₹<span id="cart-total">0</span></h3>
+</div>
+
   <h2>Popular Products</h2>
   <div class="products" id="products">
     <div class="product">
       <img src="https://placehold.co/300x200?text=Headphones" alt="Headphones">
       <h3>Headphones</h3>
       <p class="price">₹999</p>
-      <button onclick="addToCart('Headphones')">Add to Cart</button>
+      <button onclick="addToCart('Headphones', 999)">Add to Cart</button>
     </div>
     <div class="product">
       <img src="https://placehold.co/300x200?text=Shoes" alt="Shoes">
       <h3>Sports Shoes</h3>
       <p class="price">₹1,499</p>
-      <button onclick="addToCart('Sports Shoes')">Add to Cart</button>
+      <button onclick="addToCart('Sports Shoes', 1499)">Add to Cart</button>
     </div>
     <div class="product">
       <img src="https://placehold.co/300x200?text=Watch" alt="Watch">
       <h3>Smart Watch</h3>
       <p class="price">₹1,999</p>
-      <button onclick="addToCart('Smart Watch')">Add to Cart</button>
+      <button onclick="addToCart('Smart Watch', 1999)">Add to Cart</button>
     </div>
     <div class="product">
       <img src="https://placehold.co/300x200?text=Bag" alt="Bag">
       <h3>Travel Bag</h3>
       <p class="price">₹799</p>
-      <button onclick="addToCart('Travel Bag')">Add to Cart</button>
+      <button onclick="addToCart('Travel Bag', 799)">Add to Cart</button>
     </div>
   </div>
 
   <script>
-    function addToCart(name) {
-      alert(name + " added to cart!");
-    }
+    
+let cart = [];
+
+function addToCart(name, price) {
+  cart.push({ name: name, price: price });
+  updateCart();
+}
+
+function updateCart() {
+  document.getElementById("cart-count").innerText = cart.length;
+
+  let total = 0;
+  let items = "";
+
+  cart.forEach((item, index) => {
+    total += item.price;
+    items += `<p>${item.name} - ₹${item.price}
+    <button onclick="removeFromCart(${index})">Remove</button></p>`;
+  });
+
+  document.getElementById("cart-items").innerHTML = items;
+  document.getElementById("cart-total").innerText = total;
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  updateCart();
+}
+
 
     document.getElementById("search").addEventListener("input", function() {
       const query = this.value.toLowerCase();
