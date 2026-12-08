@@ -51,7 +51,29 @@ function loginUser() {
     'Demo only: real login is not connected yet.';
 }
 </script>
-    body {
+   
+<div style="text-align:center; margin:20px auto; padding:20px; max-width:400px; border:1px solid #ddd; border-radius:12px;">
+  <h2>Welcome to ShopEase</h2>
+  <h3>Login</h3>
+  <input id="loginEmail" type="email" placeholder="Enter Email" style="padding:10px; width:90%; margin:5px;">
+  <input id="loginPassword" type="password" placeholder="Enter Password" style="padding:10px; width:90%; margin:5px;">
+  <button onclick="demoLogin()" style="padding:10px 20px; margin:8px;">Login</button>
+  <hr>
+  <h3>Sign Up</h3>
+  <input id="signupEmail" type="email" placeholder="Enter Email" style="padding:10px; width:90%; margin:5px;">
+  <input id="signupPassword" type="password" placeholder="Create Password" style="padding:10px; width:90%; margin:5px;">
+  <button onclick="demoSignup()" style="padding:10px 20px; margin:8px;">Sign Up</button>
+</div>
+
+<script>
+function demoLogin() {
+  alert("Demo only: real login is not connected yet.");
+}
+function demoSignup() {
+  alert("Demo only: real account creation is not connected yet.");
+}
+</script>
+ body {
       margin: 0;
       font-family: Arial, sans-serif;
       background: #f5f6fa;
