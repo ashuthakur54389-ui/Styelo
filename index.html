@@ -392,8 +392,16 @@ window.adminLogin = async function() {
 
   try {
     await signInWithEmailAndPassword(auth, email, password);
+
+    if (auth.currentUser.uid !== "uCrPb3N8vHfFtSuCZvd1RwC53pP2") {
+      await signOut(auth);
+      alert("You are not authorized as Admin!");
+      return;
+    }
+
     alert("Admin Login Successful!");
     document.getElementById("add-product-section").style.display = "block";
+
   } catch (error) {
     alert("Login failed: " + error.message);
   }
