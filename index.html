@@ -5,78 +5,159 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ShopEase - Online Shopping</title>
-  <style>
-    * { box-sizing: border-box; }    
- body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f6fa;
-      color: #222;
-    }
-    header {
-      background: #172554;
-      color: white;
-      padding: 18px;
-      text-align: center;
-    }
-    .search {
-      padding: 15px;
-      background: white;
-    }
-    input {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      font-size: 16px;
-    }
-    h2 { padding: 0 15px; }
-    .categories {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding: 10px 15px;
-    }
-    .categories span {
-      background: white;
-      padding: 12px;
-      border-radius: 8px;
-      white-space: nowrap;
-    }
-    .products {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      padding: 15px;
-    }
-    .product {
-      background: white;
-      border-radius: 10px;
-      padding: 12px;
-      text-align: center;
-    }
-    .product img {
-      width: 100%;
-      height: 130px;
-      object-fit: contain;
-    }
-    .price { color: #15803d; font-weight: bold; }
-    button {
-      background: #172554;
-      color: white;
-      border: 0;
-      padding: 10px;
-      border-radius: 7px;
-      width: 100%;
-    }
-  </style>
+  
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6fb;
+  color: #172033;
+}
+
+header {
+  background: linear-gradient(120deg, #172554, #4f46e5);
+  color: white;
+  padding: 22px 18px;
+  text-align: left;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
+header p {
+  margin-bottom: 0;
+  color: #e0e7ff;
+}
+
+.search {
+  padding: 15px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+h2 {
+  padding: 0 15px;
+  font-size: 20px;
+}
+
+.categories {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 10px 15px;
+}
+
+.categories span {
+  background: white;
+  padding: 13px 16px;
+  border-radius: 25px;
+  white-space: nowrap;
+  border: 1px solid #eee;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+  padding: 15px;
+}
+
+.product {
+  background: white;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 4px 15px #0000000c;
+}
+
+.product img {
+  width: 100%;
+  height: 145px;
+  object-fit: contain;
+  background: #f8fafc;
+  border-radius: 12px;
+}
+
+.product h3 {
+  font-size: 15px;
+}
+
+.price {
+  color: #15803d;
+  font-weight: bold;
+}
+
+button {
+  background: #3730a3;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  width: 100%;
+  font-weight: bold;
+}
+
+#shopping-cart,
+#auth-section {
+  background: white !important;
+  border-radius: 15px !important;
+  box-shadow: 0 4px 15px #0000000c;
+}
+
+@media (min-width: 700px) {
+  .products {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+  .hero {
+  margin: 15px;
+  padding: 25px 18px;
+  border-radius: 18px;
+  color: white;
+  background: linear-gradient(120deg, #312e81, #6366f1);
+  text-align: center;
+}
+
+.hero h2 {
+  padding: 0;
+  font-size: 24px;
+  margin: 0 0 10px;
+}
+
+.hero p {
+  font-size: 15px;
+  color: #e0e7ff;
+}
+
+.hero h3 {
+  font-size: 14px;
+  margin-bottom: 0;
+}
+</style>
+
 </head>
 <body>
   <header>
     <h1>ShopEase</h1>
     <p>Everything you need, in one place!</p>
   </header>
-
+<section class="hero">
+  <h2>Welcome to ShopEase!</h2>
+  <p>Discover amazing products at the best prices.</p>
+  <h3>Big Deals • Best Quality • Fast Delivery</h3>
+</section>
 <div id="auth-section" style="padding:20px;text-align:center;background:white;margin:20px 15px;border-radius:12px;">
   <h2>Login / Sign Up</h2>
   <div id="login-box">
