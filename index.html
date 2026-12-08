@@ -14,43 +14,6 @@
       color: #222;
     }
     header {
-      
-<div id="auth-section" style="padding:20px;text-align:center;background:white;margin:20px 15px;border-radius:12px;">
-  <h2>Welcome to ShopEase</h2>
-  <div id="login-box">
-    <h3>Login</h3>
-    <input type="email" id="login-email" placeholder="Enter Email">
-    <input type="password" id="login-password" placeholder="Enter Password">
-    <button onclick="loginUser()">Login</button>
-    <p>New user? <a href="#" onclick="showSignup();return false;">Create Account</a></p>
-  </div>
-  <div id="signup-box" style="display:none;">
-    <h3>Sign Up</h3>
-    <input type="text" id="signup-name" placeholder="Your Name">
-    <input type="email" id="signup-email" placeholder="Enter Email">
-    <input type="password" id="signup-password" placeholder="Create Password">
-    <button onclick="signupUser()">Sign Up</button>
-    <p>Already registered? <a href="#" onclick="showLogin();return false;">Login</a></p>
-  </div>
-  <p id="auth-message"></p>
-</div>
-<script>
-function showSignup() {
-  document.getElementById('login-box').style.display='none';
-  document.getElementById('signup-box').style.display='block';
-}
-function showLogin() {
-  document.getElementById('signup-box').style.display='none';
-  document.getElementById('login-box').style.display='block';
-}
-function signupUser() {
-  document.getElementById('auth-message').innerText='Demo only: real account creation is not connected yet.';
-}
-function loginUser() {
-  document.getElementById('auth-message').innerText='Demo only: real login is not connected yet.';
-}
-</script>
-
       background: #172554;
       color: white;
       padding: 18px;
@@ -113,6 +76,42 @@ function loginUser() {
     <h1>ShopEase</h1>
     <p>Everything you need, in one place!</p>
   </header>
+
+<div id="auth-section" style="padding:20px;text-align:center;background:white;margin:20px 15px;border-radius:12px;">
+  <h2>Login / Sign Up</h2>
+  <div id="login-box">
+    <h3>Login</h3>
+    <input type="email" id="login-email" placeholder="Enter Email">
+    <input type="password" id="login-password" placeholder="Enter Password">
+    <button onclick="loginUser()">Login</button>
+    <p>New user? <a href="#" onclick="showSignup();return false;">Create Account</a></p>
+  </div>
+  <div id="signup-box" style="display:none;">
+    <h3>Sign Up</h3>
+    <input type="text" id="signup-name" placeholder="Your Name">
+    <input type="email" id="signup-email" placeholder="Enter Email">
+    <input type="password" id="signup-password" placeholder="Create Password">
+    <button onclick="signupUser()">Sign Up</button>
+    <p>Already registered? <a href="#" onclick="showLogin();return false;">Login</a></p>
+  </div>
+  <p id="auth-message"></p>
+</div>
+<script>
+function showSignup() {
+  document.getElementById('login-box').style.display='none';
+  document.getElementById('signup-box').style.display='block';
+}
+function showLogin() {
+  document.getElementById('signup-box').style.display='none';
+  document.getElementById('login-box').style.display='block';
+}
+function signupUser() {
+  document.getElementById('auth-message').innerText='Demo only: real account creation is not connected yet.';
+}
+function loginUser() {
+  document.getElementById('auth-message').innerText='Demo only: real login is not connected yet.';
+}
+</script>
 
   <div class="search">
     <input id="search" placeholder="Search products...">
