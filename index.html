@@ -130,6 +130,7 @@ function loginUser() {
   <h2>My Cart (<span id="cart-count">0</span>)</h2>
   <div id="cart-items">Your cart is empty.</div>
   <h3>Total: ₹<span id="cart-total">0</span></h3>
+  <button onclick="checkout()">Proceed to Checkout</button>
 </div>
 
   <h2>Popular Products</h2>
@@ -189,7 +190,16 @@ function removeFromCart(index) {
   cart.splice(index, 1);
   updateCart();
 }
+function checkout() {
+  if (cart.length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
 
+  alert("Your order has been placed successfully!");
+  cart = [];
+  updateCart();
+}
 
     document.getElementById("search").addEventListener("input", function() {
       const query = this.value.toLowerCase();
