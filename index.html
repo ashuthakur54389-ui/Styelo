@@ -211,12 +211,23 @@ if (!name || !phone || !address) {
   return;
 }
 
-alert("Thank you " + name + "! Your order has been placed.");
+let orderItems = cart.map(item =>
+  item.name + " - ₹" + item.price
+).join("\n");
 
-cart = [];
-updateCart();
-  cart = [];
-  updateCart();
+let total = cart.reduce((sum, item) => sum + item.price, 0);
+
+let message = "NEW SHOP EASE ORDER\n\n"
+  + "Name: " + name + "\n"
+  + "Phone: " + phone + "\n"
+  + "Address: " + address + "\n\n"
+  + "Products:\n" + orderItems + "\n\n"
+  + "Total: ₹" + total;
+
+window.open(
+  "https://wa.me/917303010395?text=" + encodeURIComponent(message),
+  "_blank"
+);
 }
 
     document.getElementById("search").addEventListener("input", function() {
