@@ -158,6 +158,18 @@ button {
   <p>Discover amazing products at the best prices.</p>
   <h3>Big Deals • Best Quality • Fast Delivery</h3>
 </section>
+  <div style="text-align:center;padding:15px;">
+  <button onclick="document.getElementById('admin-login').style.display='block'">
+    Admin Login
+  </button>
+</div>
+
+<div id="admin-login" style="display:none;padding:15px;">
+  <h2>Admin Login</h2>
+  <input type="email" id="admin-email" placeholder="Admin Email">
+  <input type="password" id="admin-password" placeholder="Admin Password">
+  <button onclick="adminLogin()">Login</button>
+</div>
 <div id="auth-section" style="padding:20px;text-align:center;background:white;margin:20px 15px;border-radius:12px;">
   <h2>Login / Sign Up</h2>
   <div id="login-box">
@@ -343,7 +355,10 @@ async function checkout() {
   
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-
+import {
+  getAuth,
+  signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
   import {
     getFirestore,
     collection,
@@ -363,7 +378,19 @@ async function checkout() {
 
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
+const auth = getAuth(app);
 
+window.adminLogin = async function() {
+  const email = document.getElementById("admin-email").value;
+  const password = document.getElementById("admin-password").value;
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    alert("Admin Login Successful!");
+  } catch (error) {
+    alert("Login failed: " + error.message);
+  }
+};
   window.saveOrder = async function(order) {
     return await addDoc(collection(db, "orders"), {
       customerName: order.name,
