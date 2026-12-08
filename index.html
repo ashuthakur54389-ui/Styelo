@@ -296,38 +296,6 @@ async function checkout() {
   };
 </script>
 
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-
-  import {
-    getFirestore,
-    collection,
-    addDoc,
-    serverTimestamp
-  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyCuUAmu4zXHl0G3ZoR9AXyX2jmVQTulTVM",
-    authDomain: "shopease-47004.firebaseapp.com",
-    projectId: "shopease-47004",
-    storageBucket: "shopease-47004.firebasestorage.app",
-    messagingSenderId: "848856114669",
-    appId: "1:848856114669:web:f10909fa6e03929a83b3e4",
-    measurementId: "G-RSC56N629K"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-
-  window.saveOrder = async function(order) {
-    return await addDoc(collection(db, "orders"), {
-      customerName: order.name,
-      customerPhone: order.phone,
-      customerAddress: order.address,
-      items: order.items,
-      total: order.total,
-      status: "new",
-      
 
 </body>
 </html>
