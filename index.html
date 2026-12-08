@@ -249,38 +249,7 @@ async function checkout() {
   }
 }
 
-  if (cart.length === 0) {
-    alert("Your cart is empty!");
-    return;
-  }
-
-  let name = document.getElementById("customer-name").value;
-let phone = document.getElementById("customer-phone").value;
-let address = document.getElementById("customer-address").value;
-
-if (!name || !phone || !address) {
-  alert("Please fill all customer details!");
-  return;
-}
-
-let orderItems = cart.map(item =>
-  item.name + " - ₹" + item.price
-).join("\n");
-
-let total = cart.reduce((sum, item) => sum + item.price, 0);
-
-let message = "NEW SHOP EASE ORDER\n\n"
-  + "Name: " + name + "\n"
-  + "Phone: " + phone + "\n"
-  + "Address: " + address + "\n\n"
-  + "Products:\n" + orderItems + "\n\n"
-  + "Total: ₹" + total;
-
-window.open(
-  "https://wa.me/917303010395?text=" + encodeURIComponent(message),
-  "_blank"
-);
-}
+  
 
     document.getElementById("search").addEventListener("input", function() {
       const query = this.value.toLowerCase();
@@ -358,10 +327,7 @@ window.open(
       items: order.items,
       total: order.total,
       status: "new",
-      createdAt: serverTimestamp()
-    });
-  };
-</script>
+      
 
 </body>
 </html>
