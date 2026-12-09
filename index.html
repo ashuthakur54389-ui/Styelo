@@ -218,7 +218,13 @@ function loginUser() {
     <span>💄 Beauty</span>
     <span>🎮 Toys</span>
   </div>
-
+<section id="track-order" style="padding:15px;background:white;margin:15px;border-radius:15px;">
+  <h2>Track My Order</h2>
+  <input type="text" id="track-order-id" placeholder="Enter Order ID">
+  <input type="tel" id="track-phone" placeholder="Enter Mobile Number">
+  <button onclick="trackOrder()">Track Order</button>
+  <div id="tracking-result"></div>
+</section>
 <div id="shopping-cart" style="background:white;margin:15px;padding:15px;border-radius:10px;">
   <h2>My Cart (<span id="cart-count">0</span>)</h2>
   <div id="cart-items">Your cart is empty.</div>
@@ -320,7 +326,7 @@ async function checkout() {
   let total = cart.reduce((sum, item) => sum + item.price, 0);
 
   try {
-    await window.saveOrder({
+    const orderRef = await window.saveOrder({
       name: name,
       phone: phone,
       address: address,
@@ -330,7 +336,7 @@ async function checkout() {
       })),
       total: total
     });
-
+alert("Your Order ID: " + orderRef.id);
     alert("Order placed successfully!");
 
     cart = [];
