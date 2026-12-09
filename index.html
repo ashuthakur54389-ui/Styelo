@@ -373,6 +373,9 @@ import {
   collection,
   addDoc,
   getDocs,
+  updateDoc,
+  deleteDoc,
+  doc,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
@@ -393,11 +396,13 @@ async function loadProducts() {
   try {
     const snapshot = await getDocs(collection(db, "products"));
 
-    snapshot.forEach((doc) => {
-      const product = doc.data();
+    document.querySelectorAll(".firebase-product").forEach(card => card.remove());
+
+    snapshot.forEach((productDoc) => {
+      const product = productDoc.data();
 
       const card = document.createElement("div");
-      card.className = "product";
+      card.className = "product firebase-product";
 
       const img = document.createElement("img");
       img.src = product.image;
@@ -410,13 +415,60 @@ async function loadProducts() {
       price.className = "price";
       price.textContent = "₹" + product.price;
 
-      const button = document.createElement("button");
-      button.textContent = "Add to Cart";
-      button.onclick = function() {
+      const cartButton = document.createElement("button");
+      cartButton.textContent = "Add to Cart";
+      cartButton.onclick = function() {
         addToCart(product.name, product.price);
       };
 
-      card.append(img, title, price, button);
+      card.append(img, title, price, cartButton);
+
+      if (auth.currentUser &&
+          auth.currentUser.uid === "uCrPb3N8vHfFtSuCZvd1RwC53pP2") {
+
+        const editButton = document.createElement("button");
+        editButton.textContent = "Edit Product";
+        editButton.style.marginTop = "8px";
+
+        editButton.onclick = async function() {
+          const newName = prompt("New Product Name:", product.name);
+          if (newName === null || !newName.trim()) return;
+
+          const newPrice = prompt("New Product Price:", product.price);
+          if (newPrice === null || Number(newPrice) <= 0) return;
+
+          try {
+            await updateDoc(doc(db, "products", productDoc.id), {
+              name: newName.trim(),
+              price: Number(newPrice)
+            });
+            alert("Product Updated!");
+            location.reload();
+          } catch (error) {
+            alert(error.message);
+          }
+        };
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete Product";
+        deleteButton.style.background = "red";
+        deleteButton.style.marginTop = "8px";
+
+        deleteButton.onclick = async function() {
+          if (!confirm("Delete this product?")) return;
+
+          try {
+            await deleteDoc(doc(db, "products", productDoc.id));
+            alert("Product Deleted!");
+            location.reload();
+          } catch (error) {
+            alert(error.message);
+          }
+        };
+
+        card.append(editButton, deleteButton);
+      }
+
       document.getElementById("products").appendChild(card);
     });
 
