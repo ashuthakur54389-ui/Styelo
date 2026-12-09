@@ -296,6 +296,7 @@ function removeFromCart(index) {
   updateCart();
 }
 
+
 async function checkout() {
   if (cart.length === 0) {
     alert("Your cart is empty!");
@@ -311,17 +312,12 @@ async function checkout() {
     return;
   }
 
+  if (!/^[0-9]{10}$/.test(phone)) {
+    alert("Please enter a valid 10-digit mobile number!");
+    return;
+  }
+
   let total = cart.reduce((sum, item) => sum + item.price, 0);
-
-  let message = "NEW SHOP EASE ORDER\n\n"
-    + "Name: " + name + "\n"
-    + "Phone: " + phone + "\n"
-    + "Address: " + address + "\n\n"
-    + "Products:\n"
-    + cart.map(item => item.name + " - ₹" + item.price).join("\n")
-    + "\n\nTotal: ₹" + total;
-
-  let whatsapp = window.open("about:blank", "_blank");
 
   try {
     await window.saveOrder({
@@ -335,18 +331,21 @@ async function checkout() {
       total: total
     });
 
-    if (whatsapp) {
-      whatsapp.location.href =
-        "https://wa.me/917303010395?text=" + encodeURIComponent(message);
-    }
+    alert("Order placed successfully!");
 
-    alert("Order saved successfully!");
+    cart = [];
+    updateCart();
+
+    document.getElementById("customer-name").value = "";
+    document.getElementById("customer-phone").value = "";
+    document.getElementById("customer-address").value = "";
+
   } catch (error) {
-    if (whatsapp) whatsapp.close();
     console.error(error);
     alert("Order save nahi hua. Please try again.");
   }
 }
+
 
   
 
