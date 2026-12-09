@@ -1,15 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ShopEase - Online Shopping</title>
-  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Styelo - Online Shopping</title>
+
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -19,84 +16,33 @@ body {
 }
 
 header {
-  background: linear-gradient(120deg, #172554, #4f46e5);
+  background: linear-gradient(120deg,#172554,#4f46e5);
   color: white;
   padding: 22px 18px;
-  text-align: left;
 }
 
-header h1 {
-  margin: 0;
-  font-size: 30px;
+header h1 { margin: 0; font-size: 30px; }
+header p { margin-bottom: 0; color: #e0e7ff; }
+
+.hero {
+  margin: 15px;
+  padding: 25px 18px;
+  border-radius: 18px;
+  color: white;
+  background: linear-gradient(120deg,#312e81,#6366f1);
+  text-align: center;
 }
 
-header p {
-  margin-bottom: 0;
-  color: #e0e7ff;
-}
+.hero h2 { margin: 0 0 10px; }
+.hero p { color: #e0e7ff; }
 
-.search {
-  padding: 15px;
-}
-
-input, textarea {
+input, textarea, select {
   width: 100%;
-  padding: 14px;
+  padding: 13px;
   border: 1px solid #ddd;
-  border-radius: 12px;
+  border-radius: 10px;
   font-size: 15px;
-  margin-bottom: 10px;
-}
-
-h2 {
-  padding: 0 15px;
-  font-size: 20px;
-}
-
-.categories {
-  display: flex;
-  gap: 10px;
-  overflow-x: auto;
-  padding: 10px 15px;
-}
-
-.categories span {
-  background: white;
-  padding: 13px 16px;
-  border-radius: 25px;
-  white-space: nowrap;
-  border: 1px solid #eee;
-}
-
-.products {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 13px;
-  padding: 15px;
-}
-
-.product {
-  background: white;
-  border-radius: 16px;
-  padding: 12px;
-  box-shadow: 0 4px 15px #0000000c;
-}
-
-.product img {
-  width: 100%;
-  height: 145px;
-  object-fit: contain;
-  background: #f8fafc;
-  border-radius: 12px;
-}
-
-.product h3 {
-  font-size: 15px;
-}
-
-.price {
-  color: #15803d;
-  font-weight: bold;
+  margin: 7px 0;
 }
 
 button {
@@ -107,273 +53,202 @@ button {
   border-radius: 10px;
   width: 100%;
   font-weight: bold;
+  margin: 5px 0;
+  cursor: pointer;
 }
 
-#shopping-cart,
-#auth-section {
-  background: white !important;
-  border-radius: 15px !important;
+button:disabled { opacity: .5; }
+
+.section {
+  background: white;
+  margin: 15px;
+  padding: 15px;
+  border-radius: 15px;
   box-shadow: 0 4px 15px #0000000c;
 }
 
-@media (min-width: 700px) {
-  .products {
-    grid-template-columns: repeat(4, 1fr);
-  }
+.products {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 13px;
+  padding: 15px;
 }
-  .hero {
-  margin: 15px;
-  padding: 25px 18px;
-  border-radius: 18px;
-  color: white;
-  background: linear-gradient(120deg, #312e81, #6366f1);
+
+.product {
+  background: white;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 4px 15px #0000000c;
+  min-width: 0;
+}
+
+.product img {
+  width: 100%;
+  height: 145px;
+  object-fit: contain;
+  background: #f8fafc;
+  border-radius: 12px;
+}
+
+.product h3 { font-size: 15px; }
+.price { color: #15803d; font-weight: bold; }
+
+.small-button {
+  padding: 9px;
+  font-size: 12px;
+}
+
+.red-button { background: #dc2626; }
+.green-button { background: #15803d; }
+
+.hidden { display: none !important; }
+
+.order-card {
+  border: 1px solid #ddd;
+  padding: 12px;
+  border-radius: 12px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+#cart-items p {
+  border-bottom: 1px solid #eee;
+  padding: 8px 0;
+}
+
+footer {
   text-align: center;
+  padding: 20px;
+  color: #666;
 }
 
-.hero h2 {
-  padding: 0;
-  font-size: 24px;
-  margin: 0 0 10px;
-}
-
-.hero p {
-  font-size: 15px;
-  color: #e0e7ff;
-}
-
-.hero h3 {
-  font-size: 14px;
-  margin-bottom: 0;
+@media (min-width:700px) {
+  .products { grid-template-columns: repeat(4,1fr); }
+  .section { max-width: 900px; margin: 18px auto; }
 }
 </style>
-
 </head>
+
 <body>
-  <header>
-    <h1>ShopEase</h1>
-    <p>Everything you need, in one place!</p>
-  </header>
+
+<header>
+  <h1>Styelo</h1>
+  <p>Everything you need, in one place!</p>
+</header>
+
 <section class="hero">
-  <h2>Welcome to ShopEase!</h2>
+  <h2>Welcome to Styelo!</h2>
   <p>Discover amazing products at the best prices.</p>
   <h3>Big Deals • Best Quality • Fast Delivery</h3>
 </section>
-  <div style="text-align:center;padding:15px;">
-  <button onclick="document.getElementById('admin-login').style.display='block'">
-    Admin Login
-  </button>
-</div>
 
-<div id="admin-login" style="display:none;padding:15px;">
-  <h2>Admin Login</h2>
-  <input type="email" id="admin-email" placeholder="Admin Email">
-<button type="button" onclick="document.getElementById('admin-password').focus()">Enter Password</button>
-  <button onclick="adminLogin()">Login</button>
-</div>
-<div id="auth-section" style="padding:20px;text-align:center;background:white;margin:20px 15px;border-radius:12px;">
-  <h2>Login / Sign Up</h2>
+<!-- CUSTOMER ACCOUNT -->
+<section class="section" id="auth-section">
+  <h2>Customer Login / Sign Up</h2>
+
   <div id="login-box">
-    <h3>Login</h3>
     <input type="email" id="login-email" placeholder="Enter Email">
     <input type="password" id="login-password" placeholder="Enter Password">
     <button onclick="loginUser()">Login</button>
-    <p>New user? <a href="#" onclick="showSignup();return false;">Create Account</a></p>
+    <p>New customer?
+      <a href="#" onclick="showSignup();return false;">Create Account</a>
+    </p>
   </div>
-  <div id="signup-box" style="display:none;">
-    <h3>Sign Up</h3>
+
+  <div id="signup-box" class="hidden">
     <input type="text" id="signup-name" placeholder="Your Name">
     <input type="email" id="signup-email" placeholder="Enter Email">
     <input type="password" id="signup-password" placeholder="Create Password">
-    <button onclick="signupUser()">Sign Up</button>
-    <p>Already registered? <a href="#" onclick="showLogin();return false;">Login</a></p>
+    <button onclick="signupUser()">Create Account</button>
+    <p>Already registered?
+      <a href="#" onclick="showLogin();return false;">Login</a>
+    </p>
   </div>
+
   <p id="auth-message"></p>
-</div>
-<script>
-function showSignup() {
-  document.getElementById('login-box').style.display='none';
-  document.getElementById('signup-box').style.display='block';
-}
-function showLogin() {
-  document.getElementById('signup-box').style.display='none';
-  document.getElementById('login-box').style.display='block';
-}
-function signupUser() {
-  document.getElementById('auth-message').innerText='Demo only: real account creation is not connected yet.';
-}
-function loginUser() {
-  document.getElementById('auth-message').innerText='Demo only: real login is not connected yet.';
-}
-</script>
+  <p id="user-status">You are not logged in.</p>
+  <button id="customer-logout" class="red-button hidden"
+          onclick="logoutUser()">Logout</button>
+</section>
 
-  <div class="search">
-    <input id="search" placeholder="Search products...">
-  </div>
+<!-- ADMIN LOGIN -->
+<section class="section">
+  <h2>Admin Login</h2>
+  <input type="email" id="admin-email" placeholder="Admin Email">
+  <input type="password" id="admin-password" placeholder="Enter Admin Password">
+  <button type="button" onclick="toggleAdminPassword()">Show / Hide Password</button>
+  <button onclick="adminLogin()">Admin Login</button>
+</section>
 
-  <h2>Categories</h2>
-  <div class="categories">
-    <span>📱 Electronics</span>
-    <span>👕 Fashion</span>
-    <span>🏠 Home</span>
-    <span>💄 Beauty</span>
-    <span>🎮 Toys</span>
-  </div>
-<section id="track-order" style="padding:15px;background:white;margin:15px;border-radius:15px;">
+<!-- ADMIN PRODUCT PANEL -->
+<section class="section hidden" id="add-product-section">
+  <h2>Admin Panel - Add Product</h2>
+  <input type="text" id="product-name" placeholder="Product Name">
+  <input type="number" id="product-price" placeholder="Product Price">
+  <input type="url" id="product-image" placeholder="Product Image URL">
+  <button onclick="addProduct()">Add Product</button>
+
+  <button class="green-button" onclick="showOrders()">
+    View Customer Orders
+  </button>
+
+  <button class="red-button" onclick="logoutUser()">Admin Logout</button>
+</section>
+
+<!-- ADMIN ORDERS -->
+<section class="section hidden" id="orders-section">
+  <h2>Customer Orders</h2>
+  <div id="orders-list">Loading orders...</div>
+</section>
+
+<!-- SEARCH -->
+<section class="section">
+  <input type="search" id="search-box" placeholder="Search products..."
+         oninput="searchProducts()">
+</section>
+
+<h2 style="padding:0 15px;">Popular Products</h2>
+<div class="products" id="products"></div>
+
+<!-- CART -->
+<section class="section" id="shopping-cart">
+  <h2>My Cart (<span id="cart-count">0</span>)</h2>
+  <div id="cart-items">Your cart is empty.</div>
+  <h3>Total: ₹<span id="cart-total">0</span></h3>
+
+  <h2>Customer Details</h2>
+  <input type="text" id="customer-name" placeholder="Your Name">
+  <input type="tel" id="customer-phone" placeholder="Mobile Number">
+  <textarea id="customer-address" placeholder="Full Delivery Address"></textarea>
+
+  <button onclick="checkout()">Place Order</button>
+  <div id="order-success"></div>
+</section>
+
+<!-- TRACK ORDER -->
+<section class="section" id="track-order">
   <h2>Track My Order</h2>
+  <p>Login with the same customer account used to place the order.</p>
   <input type="text" id="track-order-id" placeholder="Enter Order ID">
   <input type="tel" id="track-phone" placeholder="Enter Mobile Number">
   <button onclick="trackOrder()">Track Order</button>
   <div id="tracking-result"></div>
 </section>
-<div id="shopping-cart" style="background:white;margin:15px;padding:15px;border-radius:10px;">
-  <h2>My Cart (<span id="cart-count">0</span>)</h2>
-  <div id="cart-items">Your cart is empty.</div>
-  <h3>Total: ₹<span id="cart-total">0</span></h3>
-  <button onclick="checkout()">Proceed to Checkout</button>
-  <div id="customer-details">
-  <h2>Customer Details</h2>
-  <input type="text" id="customer-name" placeholder="Your Name">
-  <input type="tel" id="customer-phone" placeholder="Mobile Number">
-  <textarea id="customer-address" placeholder="Your Full Address"></textarea>
-  </div>
-</div>
-<div id="add-product-section" style="display:none;padding:15px;background:white;margin:15px;border-radius:15px;">
-  <h2>Add New Product</h2>
-  <input type="text" id="product-name" placeholder="Product Name">
-  <input type="number" id="product-price" placeholder="Product Price">
-  <input type="url" id="product-image" placeholder="Product Image URL">
-  <button onclick="addProduct()">Add Product</button>
-</div>
-  <div style="padding:15px;">
-  <button onclick="showOrders()">View Customer Orders</button>
-  </div>
-  <h2>Popular Products</h2>
-  <div class="products" id="products">
-    <div class="product">
-      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Headphones">
-      <h3>Headphones</h3>
-      <p class="price">₹999</p>
-      <button onclick="addToCart('Headphones', 999)">Add to Cart</button>
-    </div>
-    <div class="product">
-      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Sports Shoes">
-      <h3>Sports Shoes</h3>
-      <p class="price">₹1,499</p>
-      <button onclick="addToCart('Sports Shoes', 1499)">Add to Cart</button>
-    </div>
-    <div class="product">
-      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Smart Watch">
-      <h3>Smart Watch</h3>
-      <p class="price">₹1,999</p>
-      <button onclick="addToCart('Smart Watch', 1999)">Add to Cart</button>
-    </div>
-    <div class="product">
-      <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500" alt="Travel Bag">
-      <h3>Travel Bag</h3>
-      <p class="price">₹799</p>
-      <button onclick="addToCart('Travel Bag', 799)">Add to Cart</button>
-    </div>
-  </div>
 
-  <script>
-    
-let cart = [];
+<footer>
+  <p>© 2026 Styelo. All Rights Reserved.</p>
+</footer>
 
-function addToCart(name, price) {
-  cart.push({ name: name, price: price });
-  updateCart();
-}
-
-function updateCart() {
-  document.getElementById("cart-count").innerText = cart.length;
-
-  let total = 0;
-  let items = "";
-
-  cart.forEach((item, index) => {
-    total += item.price;
-    items += `<p>${item.name} - ₹${item.price}
-    <button onclick="removeFromCart(${index})">Remove</button></p>`;
-  });
-
-  document.getElementById("cart-items").innerHTML = items;
-  document.getElementById("cart-total").innerText = total;
-}
-
-function removeFromCart(index) {
-  cart.splice(index, 1);
-  updateCart();
-}
-
-
-async function checkout() {
-  if (cart.length === 0) {
-    alert("Your cart is empty!");
-    return;
-  }
-
-  let name = document.getElementById("customer-name").value.trim();
-  let phone = document.getElementById("customer-phone").value.trim();
-  let address = document.getElementById("customer-address").value.trim();
-
-  if (!name || !phone || !address) {
-    alert("Please fill all customer details!");
-    return;
-  }
-
-  if (!/^[0-9]{10}$/.test(phone)) {
-    alert("Please enter a valid 10-digit mobile number!");
-    return;
-  }
-
-  let total = cart.reduce((sum, item) => sum + item.price, 0);
-
-  try {
-    const orderRef = await window.saveOrder({
-      name: name,
-      phone: phone,
-      address: address,
-      items: cart.map(item => ({
-        name: item.name,
-        price: item.price
-      })),
-      total: total
-    });
-alert("Your Order ID: " + orderRef.id);
-    alert("Order placed successfully!");
-
-    cart = [];
-    updateCart();
-
-    document.getElementById("customer-name").value = "";
-    document.getElementById("customer-phone").value = "";
-    document.getElementById("customer-address").value = "";
-
-  } catch (error) {
-    console.error(error);
-    alert("Order save nahi hua. Please try again.");
-  }
-}
-
-
-  
-
-    document.getElementById("search").addEventListener("input", function() {
-      const query = this.value.toLowerCase();
-      document.querySelectorAll(".product").forEach(product => {
-        product.style.display =
-          product.innerText.toLowerCase().includes(query) ? "" : "none";
-      });
-    });
-  </script>
-  
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
 import {
   getAuth,
   signInWithEmailAndPassword,
-  signOut
+  createUserWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
@@ -381,152 +256,414 @@ import {
   collection,
   addDoc,
   getDocs,
+  getDoc,
   updateDoc,
   deleteDoc,
   doc,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyCuUAmu4zXHl0G3ZoR9AXyX2jmVQTulTVM",
-    authDomain: "shopease-47004.firebaseapp.com",
-    projectId: "shopease-47004",
-    storageBucket: "shopease-47004.firebasestorage.app",
-    messagingSenderId: "848856114669",
-    appId: "1:848856114669:web:f10909fa6e03929a83b3e4",
-    measurementId: "G-RSC56N629K"
-  };
+const firebaseConfig = {
+  apiKey: "AIzaSyCuUAmu4zXHl0G3ZoR9AXyX2jmVQTulTVM",
+  authDomain: "shopease-47004.firebaseapp.com",
+  projectId: "shopease-47004",
+  storageBucket: "shopease-47004.firebasestorage.app",
+  messagingSenderId: "848856114669",
+  appId: "1:848856114669:web:f10909fa6e03929a83b3e4",
+  measurementId: "G-RSC56N629K"
+};
 
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 const auth = getAuth(app);
-async function loadProducts() {
-  try {
-    const snapshot = await getDocs(collection(db, "products"));
 
-    document.querySelectorAll(".firebase-product").forEach(card => card.remove());
+const ADMIN_UID = "uCrPb3N8vHfFtSuCZvd1RwC53pP2";
+const WHATSAPP_NUMBER = "917303010395";
 
-    snapshot.forEach((productDoc) => {
-      const product = productDoc.data();
+let cart = [];
+let allProducts = [];
 
-      const card = document.createElement("div");
-      card.className = "product firebase-product";
-
-      const img = document.createElement("img");
-      img.src = product.image;
-      img.alt = product.name;
-
-      const title = document.createElement("h3");
-      title.textContent = product.name;
-
-      const price = document.createElement("p");
-      price.className = "price";
-      price.textContent = "₹" + product.price;
-
-      const cartButton = document.createElement("button");
-      cartButton.textContent = "Add to Cart";
-      cartButton.onclick = function() {
-        addToCart(product.name, product.price);
-      };
-
-      card.append(img, title, price, cartButton);
-
-      if (auth.currentUser &&
-          auth.currentUser.uid === "uCrPb3N8vHfFtSuCZvd1RwC53pP2") {
-
-        const editButton = document.createElement("button");
-        editButton.textContent = "Edit Product";
-        editButton.style.marginTop = "8px";
-
-        editButton.onclick = async function() {
-          const newName = prompt("New Product Name:", product.name);
-          if (newName === null || !newName.trim()) return;
-
-          const newPrice = prompt("New Product Price:", product.price);
-          if (newPrice === null || Number(newPrice) <= 0) return;
-
-          try {
-            await updateDoc(doc(db, "products", productDoc.id), {
-              name: newName.trim(),
-              price: Number(newPrice)
-            });
-            alert("Product Updated!");
-            location.reload();
-          } catch (error) {
-            alert(error.message);
-          }
-        };
-
-        const deleteButton = document.createElement("button");
-        deleteButton.textContent = "Delete Product";
-        deleteButton.style.background = "red";
-        deleteButton.style.marginTop = "8px";
-
-        deleteButton.onclick = async function() {
-          if (!confirm("Delete this product?")) return;
-
-          try {
-            await deleteDoc(doc(db, "products", productDoc.id));
-            alert("Product Deleted!");
-            location.reload();
-          } catch (error) {
-            alert(error.message);
-          }
-        };
-
-        card.append(editButton, deleteButton);
-      }
-
-      document.getElementById("products").appendChild(card);
-    });
-
-  } catch (error) {
-    console.log("Products load failed:", error);
-  }
+function isAdmin() {
+  return auth.currentUser &&
+         auth.currentUser.uid === ADMIN_UID;
 }
 
-loadProducts();
+window.toggleAdminPassword = function() {
+  const field = document.getElementById("admin-password");
+  field.type = field.type === "password" ? "text" : "password";
+  field.focus();
+};
+
+window.showSignup = function() {
+  document.getElementById("login-box").classList.add("hidden");
+  document.getElementById("signup-box").classList.remove("hidden");
+};
+
+window.showLogin = function() {
+  document.getElementById("signup-box").classList.add("hidden");
+  document.getElementById("login-box").classList.remove("hidden");
+};
+
+window.signupUser = async function() {
+  const name = document.getElementById("signup-name").value.trim();
+  const email = document.getElementById("signup-email").value.trim();
+  const password = document.getElementById("signup-password").value;
+
+  if (!name || !email || password.length < 6) {
+    alert("Name, email and password (minimum 6 characters) are required.");
+    return;
+  }
+
+  try {
+    await createUserWithEmailAndPassword(auth, email, password);
+    document.getElementById("customer-name").value = name;
+    alert("Account created successfully!");
+  } catch(error) {
+    alert("Sign up failed: " + error.message);
+  }
+};
+
+window.loginUser = async function() {
+  const email = document.getElementById("login-email").value.trim();
+  const password = document.getElementById("login-password").value;
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    alert("Login successful!");
+  } catch(error) {
+    alert("Login failed: " + error.message);
+  }
+};
+
+window.logoutUser = async function() {
+  try {
+    await signOut(auth);
+    alert("Logged out.");
+  } catch(error) {
+    alert(error.message);
+  }
+};
+
 window.adminLogin = async function() {
-  const email = document.getElementById("admin-email").value;
+  const email = document.getElementById("admin-email").value.trim();
   const password = document.getElementById("admin-password").value;
 
   try {
     await signInWithEmailAndPassword(auth, email, password);
 
-    if (auth.currentUser.uid !== "uCrPb3N8vHfFtSuCZvd1RwC53pP2") {
+    if (!isAdmin()) {
       await signOut(auth);
       alert("You are not authorized as Admin!");
       return;
     }
 
     alert("Admin Login Successful!");
-    document.getElementById("add-product-section").style.display = "block";
-
-  } catch (error) {
-    alert("Login failed: " + error.message);
+  } catch(error) {
+    alert("Admin login failed: " + error.message);
   }
 };
-  window.saveOrder = async function(order) {
-    return await addDoc(collection(db, "orders"), {
-      customerName: order.name,
-      customerPhone: order.phone,
-      customerAddress: order.address,
-      items: order.items,
-      total: order.total,
+
+onAuthStateChanged(auth, async (user) => {
+  const adminPanel = document.getElementById("add-product-section");
+  const ordersPanel = document.getElementById("orders-section");
+  const status = document.getElementById("user-status");
+  const logout = document.getElementById("customer-logout");
+
+  if (user) {
+    status.textContent = "Logged in: " + user.email;
+    logout.classList.remove("hidden");
+  } else {
+    status.textContent = "You are not logged in.";
+    logout.classList.add("hidden");
+  }
+
+  if (isAdmin()) {
+    adminPanel.classList.remove("hidden");
+    ordersPanel.classList.remove("hidden");
+    loadAdminOrders();
+  } else {
+    adminPanel.classList.add("hidden");
+    ordersPanel.classList.add("hidden");
+  }
+
+  await loadProducts();
+});
+
+async function loadProducts() {
+  try {
+    const snapshot = await getDocs(collection(db, "products"));
+    allProducts = [];
+
+    snapshot.forEach(productDoc => {
+      allProducts.push({
+        id: productDoc.id,
+        ...productDoc.data()
+      });
+    });
+
+    renderProducts(allProducts);
+  } catch(error) {
+    console.log("Products load failed:", error);
+  }
+}
+
+function renderProducts(products) {
+  const container = document.getElementById("products");
+  container.innerHTML = "";
+
+  products.forEach(product => {
+    const card = document.createElement("div");
+    card.className = "product";
+
+    const img = document.createElement("img");
+    img.src = product.image || "";
+    img.alt = product.name || "Product";
+
+    const title = document.createElement("h3");
+    title.textContent = product.name || "Product";
+
+    const price = document.createElement("p");
+    price.className = "price";
+    price.textContent = "₹" + product.price;
+
+    const addButton = document.createElement("button");
+    addButton.textContent = "Add to Cart";
+    addButton.onclick = () => addToCart(product.name, Number(product.price));
+
+    card.append(img, title, price, addButton);
+
+    if (isAdmin()) {
+      const editButton = document.createElement("button");
+      editButton.className = "small-button";
+      editButton.textContent = "Edit Product";
+      editButton.onclick = async () => {
+        const newName = prompt("New Product Name:", product.name);
+        if (newName === null || !newName.trim()) return;
+
+        const newPrice = prompt("New Product Price:", product.price);
+        if (newPrice === null || Number(newPrice) <= 0) return;
+
+        try {
+          await updateDoc(doc(db, "products", product.id), {
+            name: newName.trim(),
+            price: Number(newPrice)
+          });
+          alert("Product updated!");
+          await loadProducts();
+        } catch(error) {
+          alert(error.message);
+        }
+      };
+
+      const deleteButton = document.createElement("button");
+      deleteButton.className = "small-button red-button";
+      deleteButton.textContent = "Delete Product";
+      deleteButton.onclick = async () => {
+        if (!confirm("Delete this product?")) return;
+
+        try {
+          await deleteDoc(doc(db, "products", product.id));
+          alert("Product deleted!");
+          await loadProducts();
+        } catch(error) {
+          alert(error.message);
+        }
+      };
+
+      card.append(editButton, deleteButton);
+    }
+
+    container.appendChild(card);
+  });
+}
+
+window.searchProducts = function() {
+  const query = document.getElementById("search-box").value.toLowerCase();
+  const filtered = allProducts.filter(product =>
+    (product.name || "").toLowerCase().includes(query)
+  );
+  renderProducts(filtered);
+};
+
+function addToCart(name, price) {
+  cart.push({ name, price });
+  renderCart();
+}
+
+function renderCart() {
+  const itemsBox = document.getElementById("cart-items");
+  const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+  document.getElementById("cart-count").textContent = cart.length;
+  document.getElementById("cart-total").textContent = total;
+
+  if (cart.length === 0) {
+    itemsBox.textContent = "Your cart is empty.";
+    return;
+  }
+
+  itemsBox.innerHTML = "";
+
+  cart.forEach((item, index) => {
+    const row = document.createElement("p");
+    row.textContent = item.name + " - ₹" + item.price + " ";
+
+    const remove = document.createElement("button");
+    remove.className = "small-button red-button";
+    remove.textContent = "Remove";
+    remove.style.width = "auto";
+    remove.onclick = () => {
+      cart.splice(index, 1);
+      renderCart();
+    };
+
+    row.appendChild(remove);
+    itemsBox.appendChild(row);
+  });
+}
+
+window.checkout = async function() {
+  if (!auth.currentUser) {
+    alert("Please create an account or login before placing an order.");
+    document.getElementById("auth-section").scrollIntoView();
+    return;
+  }
+
+  if (cart.length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
+
+  const name = document.getElementById("customer-name").value.trim();
+  const phone = document.getElementById("customer-phone").value.trim();
+  const address = document.getElementById("customer-address").value.trim();
+
+  if (!name || !phone || !address) {
+    alert("Please fill your name, mobile number and address.");
+    return;
+  }
+
+  const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+  try {
+    const orderRef = await addDoc(collection(db, "orders"), {
+      ownerUid: auth.currentUser.uid,
+      customerName: name,
+      customerPhone: phone,
+      customerAddress: address,
+      items: cart.map(item => ({
+        name: item.name,
+        price: item.price
+      })),
+      total: total,
       status: "new",
       createdAt: serverTimestamp()
     });
-  };
-  window.addProduct = async function() {
-  const name = document.getElementById("product-name").value.trim();
-  const price = Number(document.getElementById("product-price").value);
-  const image = document.getElementById("product-image").value.trim();
 
-  if (!auth.currentUser ||
-      auth.currentUser.uid !== "uCrPb3N8vHfFtSuCZvd1RwC53pP2") {
+    const message =
+      "New Styelo Order%0A" +
+      "Order ID: " + encodeURIComponent(orderRef.id) + "%0A" +
+      "Customer: " + encodeURIComponent(name) + "%0A" +
+      "Phone: " + encodeURIComponent(phone) + "%0A" +
+      "Address: " + encodeURIComponent(address) + "%0A" +
+      "Items: " + encodeURIComponent(
+        cart.map(item => item.name + " ₹" + item.price).join(", ")
+      ) + "%0A" +
+      "Total: ₹" + total;
+
+    document.getElementById("order-success").innerHTML = "";
+
+    const success = document.createElement("p");
+    success.textContent = "Order placed successfully! Your Order ID: " + orderRef.id;
+
+    const whatsappLink = document.createElement("a");
+    whatsappLink.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + message;
+    whatsappLink.target = "_blank";
+    whatsappLink.rel = "noopener";
+    whatsappLink.textContent = "Send order details to Styelo on WhatsApp";
+    whatsappLink.style.display = "block";
+    whatsappLink.style.padding = "12px";
+    whatsappLink.style.background = "#15803d";
+    whatsappLink.style.color = "white";
+    whatsappLink.style.textAlign = "center";
+    whatsappLink.style.borderRadius = "10px";
+    whatsappLink.style.marginTop = "10px";
+
+    document.getElementById("order-success").append(success, whatsappLink);
+
+    cart = [];
+    renderCart();
+
+    document.getElementById("track-order-id").value = orderRef.id;
+    document.getElementById("track-phone").value = phone;
+
+    if (isAdmin()) loadAdminOrders();
+
+  } catch(error) {
+    alert("Order failed: " + error.message);
+  }
+};
+
+window.trackOrder = async function() {
+  const orderId = document.getElementById("track-order-id").value.trim();
+  const phone = document.getElementById("track-phone").value.trim();
+  const result = document.getElementById("tracking-result");
+
+  if (!auth.currentUser) {
+    alert("Please login with the account used to place this order.");
+    return;
+  }
+
+  if (!orderId || !phone) {
+    alert("Please enter Order ID and mobile number.");
+    return;
+  }
+
+  result.textContent = "Checking order...";
+
+  try {
+    const orderDoc = await getDoc(doc(db, "orders", orderId));
+
+    if (!orderDoc.exists()) {
+      result.textContent = "Order not found.";
+      return;
+    }
+
+    const order = orderDoc.data();
+
+    if (order.ownerUid !== auth.currentUser.uid ||
+        order.customerPhone !== phone) {
+      result.textContent = "Order details do not match your account.";
+      return;
+    }
+
+    result.innerHTML = "";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Your Order Status: " + order.status;
+
+    const details = document.createElement("p");
+    details.textContent = "Order for: " + order.customerName;
+
+    const total = document.createElement("p");
+    total.textContent = "Total: ₹" + order.total;
+
+    result.append(heading, details, total);
+
+  } catch(error) {
+    result.textContent = "Tracking failed: " + error.message;
+  }
+};
+
+window.addProduct = async function() {
+  if (!isAdmin()) {
     alert("Admin login required!");
     return;
   }
+
+  const name = document.getElementById("product-name").value.trim();
+  const price = Number(document.getElementById("product-price").value);
+  const image = document.getElementById("product-image").value.trim();
 
   if (!name || !price || price <= 0 || !image) {
     alert("Please fill all product details!");
@@ -535,34 +672,11 @@ window.adminLogin = async function() {
 
   try {
     await addDoc(collection(db, "products"), {
-      name: name,
-      price: price,
-      image: image,
+      name,
+      price,
+      image,
       createdAt: serverTimestamp()
     });
-
-    const card = document.createElement("div");
-    card.className = "product";
-
-    const img = document.createElement("img");
-    img.src = image;
-    img.alt = name;
-
-    const title = document.createElement("h3");
-    title.textContent = name;
-
-    const cost = document.createElement("p");
-    cost.className = "price";
-    cost.textContent = "₹" + price;
-
-    const button = document.createElement("button");
-    button.textContent = "Add to Cart";
-    button.onclick = function() {
-      addToCart(name, price);
-    };
-
-    card.append(img, title, cost, button);
-    document.getElementById("products").appendChild(card);
 
     alert("Product added successfully!");
 
@@ -570,27 +684,106 @@ window.adminLogin = async function() {
     document.getElementById("product-price").value = "";
     document.getElementById("product-image").value = "";
 
-  } catch (error) {
+    await loadProducts();
+  } catch(error) {
     alert("Product save failed: " + error.message);
   }
 };
-  window.loadOrders = async function() {
-  const snapshot = await getDocs(collection(db, "orders"));
-  console.log("Total Orders:", snapshot.size);
-};
-  window.showOrders = async function() {
-  if (!auth.currentUser ||
-      auth.currentUser.uid !== "uCrPb3N8vHfFtSuCZvd1RwC53pP2") {
+
+window.showOrders = async function() {
+  if (!isAdmin()) {
     alert("Admin login required!");
     return;
   }
 
-  const snapshot = await getDocs(collection(db, "orders"));
-
-  alert("Total Orders: " + snapshot.size);
+  document.getElementById("orders-section").classList.remove("hidden");
+  await loadAdminOrders();
+  document.getElementById("orders-section").scrollIntoView();
 };
-</script>
 
+async function loadAdminOrders() {
+  if (!isAdmin()) return;
+
+  const list = document.getElementById("orders-list");
+  list.textContent = "Loading orders...";
+
+  try {
+    const snapshot = await getDocs(collection(db, "orders"));
+    list.innerHTML = "";
+
+    if (snapshot.empty) {
+      list.textContent = "No orders yet.";
+      return;
+    }
+
+    snapshot.forEach(orderDoc => {
+      const order = orderDoc.data();
+
+      const card = document.createElement("div");
+      card.className = "order-card";
+
+      const heading = document.createElement("h3");
+      heading.textContent = "Order ID: " + orderDoc.id;
+
+      const customer = document.createElement("p");
+      customer.textContent = "Customer: " + order.customerName;
+
+      const phone = document.createElement("p");
+      phone.textContent = "Mobile: " + order.customerPhone;
+
+      const address = document.createElement("p");
+      address.textContent = "Address: " + order.customerAddress;
+
+      const itemHeading = document.createElement("strong");
+      itemHeading.textContent = "Items:";
+
+      const itemList = document.createElement("ul");
+      (order.items || []).forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item.name + " - ₹" + item.price;
+        itemList.appendChild(li);
+      });
+
+      const total = document.createElement("p");
+      total.textContent = "Total: ₹" + order.total;
+
+      const status = document.createElement("select");
+      ["new","confirmed","shipped","delivered","cancelled"].forEach(value => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value.toUpperCase();
+        if (order.status === value) option.selected = true;
+        status.appendChild(option);
+      });
+
+      status.onchange = async () => {
+        try {
+          await updateDoc(doc(db, "orders", orderDoc.id), {
+            status: status.value
+          });
+          alert("Order status updated!");
+        } catch(error) {
+          alert("Status update failed: " + error.message);
+        }
+      };
+
+      card.append(
+        heading, customer, phone, address,
+        itemHeading, itemList, total
+      );
+
+      const statusLabel = document.createElement("p");
+      statusLabel.textContent = "Update Order Status:";
+      card.append(statusLabel, status);
+
+      list.appendChild(card);
+    });
+
+  } catch(error) {
+    list.textContent = "Orders load failed: " + error.message;
+  }
+}
+</script>
 
 </body>
 </html>
