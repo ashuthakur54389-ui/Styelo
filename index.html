@@ -366,10 +366,16 @@ import {
   signInWithEmailAndPassword
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
   import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+  import {
     getFirestore,
     collection,
     addDoc,
-    serverTimestamp
+getDocs,
+serverTimestamp
   } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -417,6 +423,63 @@ window.adminLogin = async function() {
       createdAt: serverTimestamp()
     });
   };
+  window.addProduct = async function() {
+  const name = document.getElementById("product-name").value.trim();
+  const price = Number(document.getElementById("product-price").value);
+  const image = document.getElementById("product-image").value.trim();
+
+  if (!auth.currentUser ||
+      auth.currentUser.uid !== "uCrPb3N8vHfFtSuCZvd1RwC53pP2") {
+    alert("Admin login required!");
+    return;
+  }
+
+  if (!name || !price || price <= 0 || !image) {
+    alert("Please fill all product details!");
+    return;
+  }
+
+  try {
+    await addDoc(collection(db, "products"), {
+      name: name,
+      price: price,
+      image: image,
+      createdAt: serverTimestamp()
+    });
+
+    const card = document.createElement("div");
+    card.className = "product";
+
+    const img = document.createElement("img");
+    img.src = image;
+    img.alt = name;
+
+    const title = document.createElement("h3");
+    title.textContent = name;
+
+    const cost = document.createElement("p");
+    cost.className = "price";
+    cost.textContent = "₹" + price;
+
+    const button = document.createElement("button");
+    button.textContent = "Add to Cart";
+    button.onclick = function() {
+      addToCart(name, price);
+    };
+
+    card.append(img, title, cost, button);
+    document.getElementById("products").appendChild(card);
+
+    alert("Product added successfully!");
+
+    document.getElementById("product-name").value = "";
+    document.getElementById("product-price").value = "";
+    document.getElementById("product-image").value = "";
+
+  } catch (error) {
+    alert("Product save failed: " + error.message);
+  }
+};
 </script>
 
 
