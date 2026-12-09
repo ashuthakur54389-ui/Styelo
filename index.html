@@ -244,6 +244,9 @@ function loginUser() {
   <input type="url" id="product-image" placeholder="Product Image URL">
   <button onclick="addProduct()">Add Product</button>
 </div>
+  <div style="padding:15px;">
+  <button onclick="showOrders()">View Customer Orders</button>
+  </div>
   <h2>Popular Products</h2>
   <div class="products" id="products">
     <div class="product">
@@ -570,6 +573,21 @@ window.adminLogin = async function() {
   } catch (error) {
     alert("Product save failed: " + error.message);
   }
+};
+  window.loadOrders = async function() {
+  const snapshot = await getDocs(collection(db, "orders"));
+  console.log("Total Orders:", snapshot.size);
+};
+  window.showOrders = async function() {
+  if (!auth.currentUser ||
+      auth.currentUser.uid !== "uCrPb3N8vHfFtSuCZvd1RwC53pP2") {
+    alert("Admin login required!");
+    return;
+  }
+
+  const snapshot = await getDocs(collection(db, "orders"));
+
+  alert("Total Orders: " + snapshot.size);
 };
 </script>
 
